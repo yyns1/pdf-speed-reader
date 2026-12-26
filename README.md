@@ -10,7 +10,7 @@ Use Python 3 with Tkinter installed. From the repository root, install the PDF l
 python -m pip install PyPDF2
 ```
 
-In [main.py](main.py), set `file_path` in the final block to a PDF on your computer. For example, put a file named `sample.pdf` beside the script and use `file_path = "sample.pdf"`. Then run:
+Start the reader and choose a PDF in the file picker. Cancel to exit without opening a document.
 
 ```sh
 python main.py

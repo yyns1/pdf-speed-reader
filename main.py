@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import colorchooser
+from tkinter import colorchooser, filedialog
 import PyPDF2
 import threading
 import time
@@ -175,8 +175,14 @@ class PDFWordDisplay:
         self.root.attributes('-fullscreen', self.is_fullscreen)
 
 if __name__ == '__main__':
-    file_path = r'C:\Users\yunus\OneDrive\Masaüstü\hızlı okuma kodu\Henri-Charriere-Kelebek.pdf'
-    
     root = tk.Tk()
-    app = PDFWordDisplay(root, file_path)
-    root.mainloop()
+    root.withdraw()
+    file_path = filedialog.askopenfilename(
+        parent=root, title="Open a PDF", filetypes=[("PDF documents", "*.pdf")]
+    )
+    if file_path:
+        app = PDFWordDisplay(root, file_path)
+        root.deiconify()
+        root.mainloop()
+    else:
+        root.destroy()
